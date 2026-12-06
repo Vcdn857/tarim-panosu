@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarım-Gıda Panosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F1;--panel:#fff;--ink:#12282D;--mute:#58706F;--line:#CBD6D4;--gold:#C28E1C}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1B1E;--panel:#16272B;--ink:#E7EFEE;--mute:#93AAA8;--line:#2A4044;--gold:#E0B04A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:clamp(28px,5vw,44px);font-stretch:80%;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 24px}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:24px}
+.fx div{background:var(--panel);border-left:4px solid var(--gold);padding:12px 16px}
+.fx b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+.fx span,.note{color:var(--mute);font-size:14px}
+.wrap{overflow-x:auto;background:var(--panel);margin-bottom:16px}
+table{border-collapse:collapse;width:100%;min-width:580px}
+th,td{padding:12px 16px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.tl{font-size:22px;font-weight:700}
+.note{max-width:72ch;margin:0 0 8px}
+.demo{background:var(--gold);color:#201500;padding:8px 16px;margin-bottom:16px;font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Tarım-Gıda Panosu</h1>
+  <p class="sub">Dünya fiyatları, TCMB kuruyla Türk lirasına çevrildi.</p>
+  <div id="demo" class="demo" hidden>Örnek veri: bu sayfadaki rakamlar gerçek değildir.</div>
+  <div class="fx" id="fx"></div>
+  <div class="wrap"><table>
+    <thead><tr><th>Ürün</th><th id="h-usd">Dolar/ton</th><th>Aylık değişim (dolar)</th><th>TL/ton (bugünkü kurla)</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="4">Yükleniyor…</td></tr></tbody>
+  </table></div>
+  <p class="note" id="meta"></p>
+  <p class="note">Fiyatlar: Dünya Bankası, Commodity Price Data (The Pink Sheet), CC BY 4.0 lisansıyla. Kur: TCMB EVDS. TL karşılığı, aylık ortalama dolar fiyatının bugünkü dolar alış kuruyla çarpılmasıyla bu sayfada hesaplanır; kaynak kurumların görüşünü yansıtmaz, yerel piyasa fiyatı değildir ve yatırım tavsiyesi sayılmaz.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const n0 = v => v.toLocaleString("tr-TR", {maximumFractionDigits: 0});
+const kur = v => v.toLocaleString("tr-TR", {minimumFractionDigits: 2, maximumFractionDigits: 4});
+const pc = v => v == null ? "–" : (v > 0 ? "▲ " : v < 0 ? "▼ " : "") + Math.abs(v).toLocaleString("tr-TR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%";
+const ay = p => AYLAR[+p.slice(5) - 1] + " " + p.slice(0, 4);
+const gun = s => new Date(s).toLocaleDateString("tr-TR", {day: "numeric", month: "long", year: "numeric"});
+
+fetch("data.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
+  $("demo").hidden = !d.demo;
+  $("fx").innerHTML = [["USD/TRY", d.fx.usd_try, d.fx.usd_30d_pct], ["EUR/TRY", d.fx.eur_try, d.fx.eur_30d_pct]]
+    .map(([a, v, c]) => `<div><span>${a}, ${gun(d.fx.date)}</span><b>${kur(v)}</b><span>30 günde ${pc(c)}</span></div>`).join("");
+  const p = d.items[0] && d.items[0].period;
+  if (p) $("h-usd").textContent = "Dolar/ton (" + ay(p) + " ort.)";
+  $("rows").innerHTML = d.items.map(i =>
+    `<tr><td>${i.name}</td><td>${n0(i.usd_per_ton)}</td><td>${pc(i.mom_usd_pct)}</td><td class="tl">${n0(i.try_per_ton)}</td></tr>`).join("");
+  $("meta").textContent = "Son güncelleme: " + new Date(d.generated_at).toLocaleString("tr-TR") + ". Dünya Bankası verisi ayda bir, kur her iş günü yenilenir.";
+}).catch(() => { $("rows").innerHTML = '<tr><td colspan="4">Veri yüklenemedi. Sayfayı dosya olarak değil, bir web sunucusu (ör. GitHub Pages) üzerinden açın.</td></tr>'; });
+</script>
+</body>
+</html>
