@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-10T22:22:37+00:00",
+ "generated_at": "2026-12-11T23:14:05+00:00",
  "fx": {
-  "date": "2026-12-10",
-  "usd_try": 50.9776,
-  "eur_try": 55.3863,
-  "usd_30d_pct": 1.78,
-  "eur_30d_pct": -1.12
+  "date": "2026-12-11",
+  "usd_try": 51.0035,
+  "eur_try": 55.4255,
+  "usd_30d_pct": 1.79,
+  "eur_30d_pct": -1.51
  },
  "items": [
   {
@@ -14,7 +14,7 @@
    "period": "2026M11",
    "usd_per_ton": 281.0,
    "mom_usd_pct": -11.36,
-   "try_per_ton": 14325
+   "try_per_ton": 14332
   },
   {
    "key": "wheat_srw",
@@ -22,7 +22,7 @@
    "period": "2026M11",
    "usd_per_ton": 239.4,
    "mom_usd_pct": -8.03,
-   "try_per_ton": 12204
+   "try_per_ton": 12210
   },
   {
    "key": "maize",
@@ -30,7 +30,7 @@
    "period": "2026M11",
    "usd_per_ton": 211.8,
    "mom_usd_pct": -3.86,
-   "try_per_ton": 10797
+   "try_per_ton": 10803
   },
   {
    "key": "rice",
@@ -38,7 +38,7 @@
    "period": "2026M11",
    "usd_per_ton": 512.0,
    "mom_usd_pct": 4.7,
-   "try_per_ton": 26101
+   "try_per_ton": 26114
   },
   {
    "key": "soybeans",
@@ -46,7 +46,7 @@
    "period": "2026M11",
    "usd_per_ton": 508.0,
    "mom_usd_pct": -1.36,
-   "try_per_ton": 25897
+   "try_per_ton": 25910
   },
   {
    "key": "sunflower_oil",
@@ -54,7 +54,7 @@
    "period": "2026M11",
    "usd_per_ton": 1463.0,
    "mom_usd_pct": 2.45,
-   "try_per_ton": 74580
+   "try_per_ton": 74618
   },
   {
    "key": "palm_oil",
@@ -62,7 +62,7 @@
    "period": "2026M11",
    "usd_per_ton": 1086.0,
    "mom_usd_pct": -3.47,
-   "try_per_ton": 55362
+   "try_per_ton": 55390
   },
   {
    "key": "sugar",
@@ -70,7 +70,7 @@
    "period": "2026M11",
    "usd_per_ton": 390.0,
    "mom_usd_pct": -9.3,
-   "try_per_ton": 19881
+   "try_per_ton": 19891
   }
  ]
 }
